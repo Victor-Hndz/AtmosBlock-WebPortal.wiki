@@ -11,19 +11,35 @@
 | 0 | Red de seguridad: tests de regresión, comprobaciones de determinismo, integración continua | ✅ Hecho |
 | 1 | Correcciones del núcleo y base de seguridad del portal | ✅ Hecho |
 | 2 | Rendimiento y endurecimiento | ✅ Hecho |
-| — | Consolidación antes de la etapa 3 | 🔄 En curso |
-| 3 | Generalización: ambos hemisferios, régimen polar, parámetros configurables, máscaras CF-NetCDF | ⏭️ Siguiente |
+| — | Consolidación antes de la etapa 3 | ✅ Hecho |
+| 3 | Generalización: ambos hemisferios, régimen polar, parámetros configurables, máscaras CF-NetCDF | 🔄 En curso |
 | 4 | Seguimiento temporal de episodios (TempestExtremes) y portal desplegable | 📅 Previsto |
 | 5 | Validación frente a índices de bloqueo establecidos y despliegue público | 📅 Previsto |
 
-## En qué se trabaja ahora
+## En qué se trabaja ahora (etapa 3)
 
-- Validación de principio a fin del portal completo tras los cambios de la etapa 2.
-- Tests automáticos del portal en navegador.
-- Que las peticiones del portal usen las versiones OpenMP y MPI del núcleo.
-- Pequeñas correcciones pendientes y tests de integración en el CI.
+- Resolución de la rejilla y límites de latitud tomados del fichero de entrada al ejecutar, sin
+  recompilar.
+- Ambos hemisferios con la misma lógica.
+- Todos los umbrales en un único fichero de parámetros, volcado en la cabecera de cada salida.
+- Filtros por área real de la celda en lugar de por número de celdas.
+- Estructuras que cruzan el meridiano ±180° o el polo tratadas como un único objeto.
+- Categoría propia para las altas polares.
+- Tests de simetría entre hemisferios y de invariancia a la resolución de la rejilla.
 
-## Completado recientemente (etapa 2)
+## Completado recientemente (consolidación)
+
+- Validación de principio a fin del portal completo: petición, ejecución del núcleo, mapas y
+  resultados.
+- Tests automáticos del portal en navegador, obligatorios en cada pull request.
+- Las peticiones del portal usan las versiones OpenMP y MPI del núcleo.
+- Peticiones simultáneas gestionadas por separado y errores del pipeline notificados al usuario.
+- Tests de integración de la API en la integración continua.
+- Variante de temperatura: agrupamiento iterativo, identificadores y centroides reales de cada
+  agrupación y su propio test de regresión.
+- Más tests de la validación de entrada del núcleo y tipado más estricto en la API.
+
+## Completado en la etapa 2
 
 **Núcleo científico**
 
